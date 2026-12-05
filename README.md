@@ -1,48 +1,45 @@
 # Customer Churn Prediction
 
-This project trains and compares machine-learning models to predict customer churn using the Telco Customer Churn dataset. It also ranks churn-related features and assigns churn-risk tiers to customers in the test set.
+Predict customer churn from the Telco Customer Churn dataset and explore which customers may benefit from retention outreach.
 
-## Requirements
+**Python · scikit-learn · XGBoost · pandas**
 
-- Python
-- pandas
-- NumPy
-- Matplotlib
-- scikit-learn
-- XGBoost
+## Methodology
 
-## Setup
+- Clean TotalCharges, encode categorical variables and exclude customer ID from model features.
+- Use an 80/20 stratified train/test split with random seed 42.
+- Compare balanced Logistic Regression, Random Forest (300 trees) and XGBoost.
+- Report ROC-AUC, confusion matrices, precision and recall.
+- Rank features using normalized model-specific importance scores.
+- Segment test customers using XGBoost scores: low (0–0.4), medium (>0.4–0.7), high (>0.7).
 
-Run these commands from the project directory:
+## Run locally
+
+With Python installed, open a terminal at the repository root:
 
 ```bash
 python -m venv .venv
 ```
 
-Activate the virtual environment:
+Activate the environment (PowerShell: `.venv\Scripts\Activate.ps1`; Linux/macOS: `source .venv/bin/activate`), then:
 
 ```bash
-# Windows PowerShell
-.venv\Scripts\Activate.ps1
-
-# macOS/Linux
-source .venv/bin/activate
-```
-
-Install the required packages:
-
-```bash
-python -m pip install pandas numpy matplotlib scikit-learn xgboost
-```
-
-## Run
-
-Ensure `WA_Fn-UseC_-Telco-Customer-Churn.csv` is in the project directory, then run:
-
-```bash
+python -m pip install -r requirements.txt
 python churn.py
 ```
 
-The script loads and cleans the data, encodes categorical features, and splits it into training and test sets. It trains Logistic Regression, Random Forest, and XGBoost classifiers, then prints ROC-AUC scores, confusion matrices, and classification reports for each model.
+Keep `WA_Fn-UseC_-Telco-Customer-Churn.csv` in the repository root.
 
-It also prints a normalized feature-importance ranking and a churn-risk summary for the test set, and displays a chart of the top churn drivers. The risk tiers are Low (probability up to 0.4), Medium (over 0.4 to 0.7), and High (over 0.7).
+## Outputs
+
+The script prints model metrics, feature rankings and segment-level summaries, and displays a feature-importance chart. Model results should be reproduced in the local environment before quoting them.
+
+## Limitations and next steps
+
+- Fit categorical preprocessing inside a training-only pipeline.
+- Select models and classification thresholds through stratified cross-validation.
+- Evaluate probability calibration before treating scores as actual churn probabilities.
+- Compare permutation importance and save evaluation plots and metrics.
+- Risk tiers are exploratory, not validated business decisions.
+
+This is an educational ML project, not a deployed retention system.
